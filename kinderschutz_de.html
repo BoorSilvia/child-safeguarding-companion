@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinderschutz-Begleiter für Lehrkräfte — Ausgabe Deutschland (§ 8a SGB VIII)</title>
+  <style>
+    /* =========================================================================
+       RUHIGES, BARRIEREARMES & MOBILOPTIMIERTES DESIGN-SYSTEM (OHNE EXTERNE URLS)
+       ========================================================================= */
+    :root {
+      --bg-paper: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f4f1;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border-light: #e2e8f0;
+      --sage-primary: #2f6f62;
+      --sage-dark: #23544a;
+      --sage-light: #ecf5f3;
+      --sage-border: #b8dad3;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --urgent-bg: #fff7ed;
+      --urgent-border: #fed7aa;
+      --urgent-text: #9a3412;
+      --urgent-accent: #c2410c;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    /* Obere Status-, Datenschutz- und Unabhängigkeitsleiste */
+    .top-bar {
+      background-color: #0f172a;
+      color: #f1f5f9;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34d399;
+      flex-shrink: 0;
+    }
+
+    .edition-tag {
+      color: #cbd5e1;
+      font-size: 0.75rem;
+    }
+
+    /* Fixierte Kopfzeile */
+    .app-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--sage-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .app-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    .quick-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 720px) {
+      .quick-actions-row {
+        width: auto;
+        display: flex;
+      }
+    }
+
+    .btn-quick-welcome {
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--sage-light);
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 42px;
+    }
+
+    .btn-quick-welcome.active {
+      background-color: var(--sage-primary);
+      color: #ffffff;
+      border-color: var(--sage-dark);
+    }
+
+    .btn-quick-emergency {
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--urgent-bg);
+      color: var(--urgent-text);
+      border: 1px solid var(--urgent-border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--urgent-accent);
+      flex-shrink: 0;
+    }
+
+    /* Hauptcontainer */
+    .container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Deutlicher Hinweis auf Prototyp- und Orientierungscharakter */
+    .disclaimer-banner {
+      margin-top: 14px;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* 6-Schritte-Fortschrittsleiste */
+    .step-nav {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 640px) {
+      .step-nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .step-nav {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .step-pill {
+      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .step-pill:hover {
+      border-color: #cbd5e1;
+      color: var(--text-main);
+    }
+
+    .step-pill.active {
+      background-color: var(--sage-primary);
+      color: #ffffff;
+      border-color: var(--sage-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-pill.done {
+      background-color: var(--sage-light);
+      color: var(--sage-dark);
+      border-color: var(--sage-border);
+    }
+
+    /* Hauptinhaltsbereich */
+    .main-area {
+      flex: 1;
+      padding-top: 14px;
+      padding-bottom: 28px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 30px;
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-sage {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--sage-light);
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-neutral {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 1.82rem;
+      }
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 1.45rem;
+      }
+    }
+
+    .lead-text {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    .sub-heading {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .divider-top {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Schaltflächen */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--sage-primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sage-dark);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-urgent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--urgent-bg);
+      color: var(--urgent-text);
+      border: 1px solid var(--urgent-border);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-urgent:hover {
+      background-color: #ffedd5;
+    }
+
+    .btn-urgent-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--urgent-accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .btn-dark:hover {
+      background-color: #334155;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .cta-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .nav-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Raster */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Willkommens- und Übersichtskarten */
+    .reassurance-card {
+      background-color: var(--sage-light);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .check-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background-color: var(--sage-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .reassurance-card h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .reassurance-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .overview-step-btn {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .overview-step-btn:hover {
+      border-color: var(--sage-primary);
+      background-color: var(--sage-light);
+    }
+
+    .overview-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .num-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--text-main);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .overview-step-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding-left: 32px;
+    }
+
+    /* Akut-Check */
+    .triage-box {
+      margin-top: 20px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .triage-option {
+      background-color: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .triage-option.urgent-selected {
+      border-color: var(--urgent-accent);
+      background-color: var(--urgent-bg);
+    }
+
+    .triage-option.safe-selected {
+      border-color: var(--sage-primary);
+      background-color: var(--sage-light);
+    }
+
+    .urgent-panel {
+      margin-top: 18px;
+      background-color: var(--urgent-bg);
+      border: 2px solid var(--urgent-accent);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      color: #7c2d12;
+    }
+
+    .urgent-panel ul {
+      margin: 12px 0 14px 20px;
+      font-size: 0.9rem;
+    }
+
+    .urgent-panel li {
+      margin-bottom: 8px;
+    }
+
+    .mini-contact {
+      background-color: #ffffff;
+      border: 1px solid var(--urgent-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    /* Formularfelder */
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      outline: 2px solid var(--sage-primary);
+      border-color: var(--sage-primary);
+    }
+
+    .cat-btn {
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cat-btn.checked {
+      border-color: var(--sage-primary);
+      background-color: var(--sage-light);
+    }
+
+    .checkbox-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cat-btn.checked .checkbox-box {
+      background-color: var(--sage-primary);
+      border-color: var(--sage-primary);
+      color: #ffffff;
+    }
+
+    .neutral-box {
+      margin-top: 14px;
+      background-color: var(--sage-light);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .neutral-quote {
+      background-color: #ffffff;
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Zeitachse */
+    .timeline-list {
+      margin-top: 18px;
+      border-left: 2px solid var(--sage-border);
+      margin-left: 10px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .timeline-item.is-new {
+      background-color: var(--sage-light);
+      border-color: var(--sage-primary);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -25px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #94a3b8;
+    }
+
+    .timeline-item.is-new .timeline-dot {
+      background-color: var(--sage-primary);
+      box-shadow: 0 0 0 4px var(--sage-light);
+    }
+
+    /* Schritt 4 Gesprächsleitfaden */
+    .phrase-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .phrase-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .do-box {
+      background-color: var(--sage-light);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .dont-box {
+      background-color: var(--urgent-bg);
+      border: 1px solid var(--urgent-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    /* Schritt 5 Rechtsrahmen & Zusammenfassung */
+    .legal-card {
+      margin-top: 16px;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .brief-pre {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-main);
+    }
+
+    .decision-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .decision-btn.selected {
+      border-color: var(--sage-primary);
+      background-color: var(--sage-light);
+      font-weight: 600;
+    }
+
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .decision-btn.selected .radio-circle {
+      background-color: var(--sage-primary);
+      border-color: var(--sage-primary);
+      color: #ffffff;
+    }
+
+    /* Fußzeile */
+    .app-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 16px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Hinweismeldung & Dialogfenster */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 390px;
+      margin-left: auto;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      z-index: 60;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-header {
+      background-color: var(--urgent-bg);
+      border-bottom: 1px solid var(--urgent-border);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--urgent-text);
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Obere Datenschutz- und Unabhängigkeitsleiste -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="privacy-pill">
+        <span class="dot-green"></span>
+        <span>Prototyp-Demo • Nur lokaler Browserspeicher • Keine Cloud • Pseudonym-Modus</span>
+      </div>
+      <div class="edition-tag">Ausgabe Deutschland (§ 8a SGB VIII / § 4 KKG)</div>
+    </div>
+  </div>
+
+  <!-- Fixierte Kopfzeile -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">Kinderschutz-Begleiter für Lehrkräfte</h1>
+          <p class="app-subtitle">Klar beobachten. Sicher dokumentieren. Gemeinsam handeln. (Ausgabe Deutschland • § 8a SGB VIII)</p>
+        </div>
+      </div>
+
+      <div class="quick-actions-row">
+        <button type="button" id="btnIntroQuick" class="btn-quick-welcome active" onclick="goToStep(0)">
+          Willkommen &amp; Leitfaden
+        </button>
+        <button type="button" class="btn-quick-emergency" onclick="toggleEmergencyModal(true)">
+          <span class="pulse-dot"></span>
+          <span>Notfall- &amp; Fachkontakte</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Deutlicher Orientierungs- und Datenschutzhinweis -->
+  <div class="container">
+    <div class="disclaimer-banner" role="region" aria-label="Hinweis zum Konzept-Prototyp">
+      <span style="font-weight:700; font-size:1.05rem; line-height:1;">ⓘ</span>
+      <p>
+        <strong>Konzeptioneller &amp; pädagogischer Orientierungsprototyp (Ausgabe Deutschland):</strong> Zu 100 % kostenlos, werbefrei und ohne kommerzielle Absicht. Dieses Werkzeug unterstützt ausschließlich sachliche Dokumentation und kollegiale Beratung (<em>Human-in-the-Loop</em>) – es ist kein Diagnosewerkzeug, berechnet keinen Risiko-Score, löst keine automatischen Meldungen aus und ersetzt weder das schulische Schutzkonzept noch die fachliche Gefährdungseinschätzung. <strong>Bitte geben Sie hier keine echten Kindernamen oder identifizierenden Daten ein.</strong>
+      </p>
+    </div>
+
+    <!-- 6-Schritte-Fortschrittsleiste -->
+    <nav id="stepNavContainer" class="step-nav" aria-label="Schritte im Kinderschutz-Begleiter"></nav>
+  </div>
+
+  <!-- Hauptbereich -->
+  <main id="mainContent" class="container main-area"></main>
+
+  <!-- Fußzeile -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Kinderschutz-Begleiter für Lehrkräfte (Ausgabe Deutschland) • Entworfen von Silvia Boor &amp; Gemini (100 % kostenlos &amp; werbefrei)</span>
+      <span>Human-in-the-Loop • Kein Risiko-Score • Nur lokale Browser-Sitzung</span>
+    </div>
+  </footer>
+
+  <!-- Hinweismeldung (Toast) -->
+  <div id="toastBox" class="toast" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Dialogfenster: Notfall- & Fachkontakte Deutschland -->
+  <div id="emergencyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalEmergencyTitle" onclick="if(event.target===this) toggleEmergencyModal(false)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modalEmergencyTitle">Notfall- &amp; Fachkontakte Kinderschutz (Deutschland)</span>
+        <button type="button" onclick="toggleEmergencyModal(false)" style="color:inherit; font-size:1.15rem; padding:4px 8px;" aria-label="Schließen">✕</button>
+      </div>
+      <div id="modalEmergencyBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-dark" onclick="toggleEmergencyModal(false)">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DEUTSCHES LÄNDERMODUL (§ 8a SGB VIII / § 4 KKG / IeF / KINDERSCHUTZHOTLINE)
+    // =========================================================================
+    const DE_DATA = {
+      countryName: 'Deutschland (§ 8a SGB VIII / § 4 KKG)',
+      stepLabels: [
+        '1. Akut-Check',
+        '2. Beobachtung',
+        '3. Verlauf',
+        '4. Gespräch',
+        '5. Beratung',
+        '6. Nachsorge'
+      ],
+      emergencyContacts: [
+        {
+          role: 'Polizei (Notruf bei akuter Gefahr oder Gewalt)',
+          number: '110',
+          note: 'Rund um die Uhr erreichbar bei unmittelbarer Bedrohung für Leib und Leben'
+        },
+        {
+          role: 'Rettungsdienst / Feuerwehr (Medizinischer Notfall)',
+          number: '112',
+          note: 'Bei akuten Verletzungen oder dringender medizinischer Versorgung'
+        },
+        {
+          role: 'Medizinische Kinderschutzhotline (24/7 für Fachkräfte & Lehrkräfte)',
+          number: '0800 19 210 00',
+          note: 'Kostenfreie, vertrauliche ärztliche Beratung rund um die Uhr (gefördert durch BMFSFJ)'
+        },
+        {
+          role: 'Hilfe-Telefon Sexueller Missbrauch (NBI)',
+          number: '0800 22 55 530',
+          note: 'Kostenfreie und anonyme Fachberatung für Lehrkräfte, Angehörige und Betroffene'
+        },
+        {
+          role: 'Nummer gegen Kummer — Kinder- & Jugendtelefon / Elterntelefon',
+          number: '116 111 (Kinder/Jugendliche) • 0800 111 0 550 (Eltern)',
+          note: 'Kostenfreie, anonyme telefonische und Online-Beratung'
+        },
+        {
+          role: 'Örtliches Jugendamt & Insoweit erfahrene Fachkraft (IeF / § 8a SGB VIII)',
+          number: 'Kommunaler Jugendamt-Notdienst / Anerkannte Beratungsstelle',
+          note: 'Gesetzlicher Anspruch von Lehrkräften auf anonymisierte Fachberatung (§ 4 KKG)'
+        }
+      ],
+      step0: {
+        badge: 'Willkommen • Ruhige Orientierung für Lehrkräfte in Deutschland',
+        headline: 'Sie machen sich Sorgen um ein Kind? Dieses kostenlose Werkzeug begleitet Sie Schritt für Schritt dabei, besonnen und fachgerecht zu helfen.',
+        subheadline: 'Gerade zu Beginn des Berufslebens – aber auch mit viel Erfahrung – ist es oft schwer einzuordnen, ob leise Warnsignale im Schulalltag schon Anlass zum Handeln geben. Dieser ruhige Leitfaden hilft Ihnen, Beobachtungen sachlich festzuhalten, behutsam zuzuhören und im Vier-Augen-Prinzip die richtigen Fachstellen einzubeziehen.',
+        pillarsTitle: 'Drei entlastende Grundsätze vor dem Start',
+        pillars: [
+          {
+            title: '1. Sie müssen keine Diagnose stellen',
+            desc: 'Als Lehrkraft müssen Sie keine Kindeswohlgefährdung beweisen und keine Ermittlungen führen. Nur sachliche Beobachtungen zählen – ohne Risiko-Score und ohne vorschnelle Schlüsse.'
+          },
+          {
+            title: '2. Sie entscheiden niemals allein',
+            desc: 'Alles folgt dem Vier-Augen-Prinzip mit Schulsozialarbeit, Beratungslehrkraft, Schulleitung und einer insoweit erfahrenen Fachkraft (IeF) nach § 8a SGB VIII.'
+          },
+          {
+            title: '3. Schutz durch Pseudonyme',
+            desc: 'Arbeiten Sie ohne Klarnamen oder Fotos – nur mit einem neutralen Fallkürzel (z. B. Fall-K07). Alle Eingaben bleiben ausschließlich lokal in dieser Browser-Sitzung.'
+          }
+        ],
+        overviewTitle: 'Was Sie in den 6 Schritten erwartet (dauert ca. 3–5 Minuten)',
+        overviewSteps: [
+          { num: '1', title: 'Innehalten & Akut-Check', desc: 'Zuerst prüfen, ob heute unmittelbare Gefahr für Leib und Leben des Kindes besteht – inklusive klarer Notfallregeln.' },
+          { num: '2', title: 'Strukturierte Beobachtung', desc: 'Konkrete Wahrnehmungen notieren. Ein Sachlichkeits-Helfer übersetzt eilige Formulierungen auf Wunsch in objektive Sprache.' },
+          { num: '3', title: 'Muster & Verlaufsprotokoll', desc: 'Datierte Einträge chronologisch betrachten, um einmalige Zufälle von wiederkehrenden Mustern zu unterscheiden.' },
+          { num: '4', title: 'Kindgerechter Gesprächsleitfaden', desc: 'Offene, nicht-suggestive Sätze zum ruhigen Zuhören – und klare Hinweise, welche Fragen und Versprechen zu vermeiden sind.' },
+          { num: '5', title: 'Vier-Augen-Prinzip & Fachberatung', desc: 'Anonymisierte Fallzusammenfassung kopieren und die nächsten Schritte nach § 8a SGB VIII / § 4 KKG gemeinsam festhalten.' },
+          { num: '6', title: 'Nachsorge & Entlastung', desc: 'Wiedervorlage-Termin vormerken, Datenschutz-Hygiene beachten und eigene Entlastungsangebote finden.' }
+        ],
+        startBtn: 'Beobachtung & Orientierung starten →',
+        contactsBtn: 'Notfall- & Fachkontakte anzeigen'
+      },
+      step1: {
+        title: 'Schritt 1 von 6 — Innehalten & Akut-Check',
+        lead: 'Atmen Sie kurz durch. Prüfen Sie vor jeder ausführlichen Notiz zuerst, ob für das Kind gerade eine unmittelbare Gefahr besteht.',
+        question: 'Besteht unmittelbare Gefahr für Leib und Leben des Kindes (z. B. sichtbare schwere/unbehandelte Verletzungen, akute Angst des Kindes, heute nach Hause zu gehen, oder akute Gewaltankündigung)?',
+        yesTitle: 'Ja — Akute Gefahr oder Notfallsituation',
+        yesDesc: 'Sichtbare schwere Verletzungen, akute Notlage oder das Kind äußert große Angst, heute nach Hause zu gehen.',
+        noTitle: 'Nein — Keine akute Gefahr / Unklare Warnsignale',
+        noDesc: 'Kein unmittelbarer Notfall heute, aber leise oder wiederkehrende Hinweise, die ich sachlich festhalten möchte.',
+        urgentHeading: 'Akut-Schutzregeln — Besonnen handeln, Kind schützen',
+        urgentPoints: [
+          'Eltern oder Sorgeberechtigte bei Verdacht auf schwere häusliche Gewalt NICHT unvorbereitet konfrontieren – dies kann die Gefahr für das Kind erheblich erhöhen.',
+          'Das Kind in akuter Not nicht allein lassen, sondern ruhig und verlässlich begleiten.',
+          'Sofort Schulleitung / Schulsozialarbeit hinzuziehen sowie bei akuter Gefahr den Jugendamt-Notdienst (vor Ort), Polizei / Rettungsdienst (110 / 112) oder die Medizinische Kinderschutzhotline 24/7 (0800 19 210 00) kontaktieren.'
+        ],
+        logBtn: 'Notfall-Handlung & Zeitstempel lokal protokollieren',
+        loggedPrefix: 'Notfall-Zeitstempel lokal festgehalten um',
+        continueBtn: 'Weiter zur strukturierten Beobachtung →'
+      },
+      step2: {
+        title: 'Schritt 2 von 6 — Strukturierte Beobachtung & Sachlichkeits-Helfer',
+        lead: 'Halten Sie konkrete, beobachtbare Tatsachen fest – was Sie gesehen, gehört oder was das Kind wörtlich gesagt hat. Es wird kein Risiko-Score berechnet.',
+        caseLabel: 'Pseudonym-Fallkürzel',
+        defaultCaseId: 'Fall-K07',
+        dateLabel: 'Datum & Uhrzeit',
+        contextLabel: 'Schulischer Kontext',
+        contexts: ['Unterricht', 'Pause', 'Sportunterricht', 'Ankunft morgens'],
+        catHeading: 'Beobachtungsfelder (rein beschreibend — ohne Punktewertung)',
+        categories: [
+          { id: 'phys', label: 'Körperliche Anzeichen', hint: 'Unerklärte Hämatome, Zusammenzucken, unbehandelte Verletzungen' },
+          { id: 'behav', label: 'Plötzliche Verhaltensänderungen', hint: 'Rückzug, Schreckhaftigkeit, Überanpassung, plötzliche Unruhe' },
+          { id: 'care', label: 'Grundversorgung & Vernachlässigung', hint: 'Anhaltender Hunger, witterungsunangemessene Kleidung' },
+          { id: 'disc', label: 'Direkte Aussagen des Kindes (Wortlaut)', hint: 'Wörtliche Zitate des Kindes in Anführungszeichen' }
+        ],
+        draftLabel: 'Beobachtungsnotiz (Entwurf bearbeiten)',
+        sampleDraft: 'Leo kam heute wieder völlig vernachlässigt in die Schule, nur im dünnen T-Shirt bei Eiseskälte. Er wirkte panisch vor seinem Vater und schien hungrig.',
+        helperBtn: 'Sachliche Formulierung vorschlagen',
+        helperTitle: 'Vorschlag für sachliche, wertfreie Formulierung (transparente Begründung)',
+        neutralText: 'Am 28.11. um 08:15 Uhr (Außentemperatur ca. 3 °C) erschien das Kind im dünnen, kurzärmeligen T-Shirt ohne Jacke – zum dritten Mal in dieser Woche. In der großen Pause bat das Kind zweimal um zusätzliches Essen. Um 14:10 Uhr, als die Abholzeit erwähnt wurde, setzte sich das Kind still ans Fenster und sagte wörtlich: „Ich möchte heute nicht nach Hause.“',
+        rationale: [
+          'Klarname („Leo“) und wertende Zuschreibung („völlig vernachlässigt“) entfernt → ersetzt durch beobachtbare Kleidung, Außentemperatur und Häufigkeit.',
+          'Deutung („panisch vor seinem Vater“ / „schien hungrig“) → ersetzt durch konkretes Verhalten (zweimaliges Bitten um Essen, Rückzug ans Fenster) und den wörtlichen Satz des Kindes.'
+        ],
+        applyBtn: 'Vorschlag übernehmen',
+        keepBtn: 'Eigenen Text behalten',
+        saveBtn: 'Eintrag zur Zeitachse hinzufügen →',
+        savedToast: 'Sachlicher Eintrag zur lokalen Zeitachse hinzugefügt.'
+      },
+      step3: {
+        title: 'Schritt 3 von 6 — Muster & Verlaufsprotokoll',
+        lead: 'Einzelne Beobachtungen haben oft harmlose Alltagserklärungen. Die chronologische Ansicht hilft, einmalige Zufälle von wiederkehrenden Mustern über Wochen zu unterscheiden.',
+        summaryBanner: 'Beschreibende Verlaufsübersicht (kein Risiko-Score, keine Prozentwertung)',
+        initialEntries: [
+          {
+            date: '10.11.2026 • 08:30',
+            context: 'Ankunft morgens',
+            cats: ['Grundversorgung & Vernachlässigung'],
+            text: 'Kind kam ohne Pausenbrot in die Schule; nahm angebotenes Schulobst an. (Einzelbeobachtung)'
+          },
+          {
+            date: '19.11.2026 • 11:15',
+            context: 'Unterricht',
+            cats: ['Plötzliche Verhaltensänderungen'],
+            text: 'Ungewöhnlich still in der Gruppenarbeit; zuckte deutlich zusammen, als ein Stuhl laut über den Boden scharrte.'
+          },
+          {
+            date: '25.11.2026 • 08:20',
+            context: 'Ankunft morgens',
+            cats: ['Grundversorgung & Vernachlässigung'],
+            text: 'Erschien bei kaltem Morgenwetter ohne Jacke; Oberteil war an den Schultern feucht.'
+          }
+        ],
+        backBtn: '← Beobachtung bearbeiten',
+        nextBtn: 'Weiter zum Gesprächsleitfaden →'
+      },
+      step4: {
+        title: 'Schritt 4 von 6 — Kindgerechter Gesprächsleitfaden (Zuhören ohne Ausfragen)',
+        lead: 'Nur anwenden, wenn das Kind von sich aus spricht oder ein behutsames Nachfragen passt. Lehrkräfte hören ruhig zu und geben Halt – sie führen keine Befragung oder Ermittlung.',
+        phrasesHeading: 'Empfohlene offene, nicht-suggestive Sätze (Ein-Klick-Kopieren)',
+        phrases: [
+          { tag: 'Behutsames Nachfragen', text: 'Mir ist aufgefallen, dass du heute sehr still wirkst. Möchtest du erzählen, wie es dir geht?' },
+          { tag: 'Vertrauen & Gefühle würdigen', text: 'Danke, dass du mir das anvertraust. Es ist gut, dass du darüber sprichst.' },
+          { tag: 'Ehrliche nächste Schritte', text: 'Weil mir deine Sicherheit sehr wichtig ist, hole ich mir jetzt Unterstützung von einer vertrauten Fachperson an unserer Schule, damit wir dir gut helfen können.' }
+        ],
+        dos: [
+          'Ruhig bleiben, das Tempo des Kindes achten und ohne Unterbrechen zuhören.',
+          'Wörtliche Aussagen des Kindes unmittelbar nach dem Gespräch im genauen Wortlaut notieren.',
+          'Ehrlich ankündigen, dass eine vertraute Fachperson an der Schule einbezogen wird.'
+        ],
+        donts: [
+          'KEINE Suggestivfragen stellen („Hat dich zu Hause jemand geschlagen?“).',
+          'KEINE falschen Geheimhaltungsversprechen geben („Ich sage es niemandem“).',
+          'Das Kind nicht mehrfach hintereinander von verschiedenen Personen ausfragen lassen.'
+        ],
+        simTitle: '2-Minuten-Selbstcheck: Welche erste Reaktion schützt das Kind besser?',
+        simPrompt: 'Ein Kind sagt leise: „Ich möchte heute nicht nach Hause.“ Wie reagieren Sie zuerst?',
+        simOptA: '„Hat dich zu Hause jemand geschlagen?“',
+        simOptB: '„Ich höre dich – danke, dass du mir das sagst. Möchtest du dich kurz hier hinsetzen und erzählen, wie es dir gerade geht?“',
+        simFeedbackA: 'Suggestivfrage: Gibt eine Antwortrichtung vor und setzt das Kind unter Druck. Die offene, nicht-suggestive Reaktion (Option B) schützt das Kind und bewahrt seine eigenen Worte unverfälscht.',
+        simFeedbackB: 'Kindgerecht & sicher: Nimmt das Kind ruhig an, lenkt nicht in eine bestimmte Richtung und schafft Raum, um anschließend die Schulsozialarbeit oder eine Fachkraft hinzuzuziehen.',
+        backBtn: '← Zurück zum Verlaufsprotokoll',
+        nextBtn: 'Vier-Augen-Gespräch vorbereiten →'
+      },
+      step5: {
+        title: 'Schritt 5 von 6 — Vier-Augen-Prinzip & Fachberatung (§ 8a SGB VIII / § 4 KKG)',
+        lead: 'Kinderschutz-Entscheidungen werden niemals allein getroffen – und niemals durch Software. Nutzen Sie diese anonymisierte Fallzusammenfassung für das kollegiale Vier-Augen-Gespräch.',
+        frameworkTitle: 'Rechtlicher Rahmen: Deutschland (§ 8a SGB VIII & § 4 KKG)',
+        frameworkBody: 'Bei gewichtigen Anhaltspunkten für eine Kindeswohlgefährdung haben Lehrkräfte und Schulsozialarbeit nach § 4 KKG / § 8a SGB VIII einen gesetzlichen Anspruch auf anonymisierte Fachberatung durch eine „insoweit erfahrene Fachkraft“ (IeF / IseF), bevor weitere Schritte oder eine Meldung beim Jugendamt eingeleitet werden.',
+        briefHeading: 'Anonymisierte Fallzusammenfassung für das Vier-Augen-Gespräch',
+        decisions: [
+          'Strukturierte Beobachtung fortsetzen und in 5 Schultagen im Tandem erneut abgleichen',
+          'Unterstützendes Elterngespräch im Tandem (Lehrkraft + Schulsozialarbeit) planen',
+          'Meldung ans Jugendamt durch zuständige Stelle / Schulleitung nach Beratung mit IeF einleiten'
+        ],
+        backBtn: '← Zurück zum Gesprächsleitfaden',
+        nextBtn: 'Weiter zu Nachsorge & Entlastung →'
+      },
+      step6: {
+        title: 'Schritt 6 von 6 — Nachsorge & Entlastung für Lehrkräfte',
+        lead: 'Verbindliche Wiedervorlagen verhindern, dass Sorgen im Schulalltag untergehen – und kollegiale Entlastung schützt Sie davor, belastende Wahrnehmungen allein zu tragen.',
+        reminderHeading: 'Wiedervorlage für das nächste Vier-Augen-Gespräch',
+        reminderLabel: 'Vereinbarter Prüftermin mit Schulsozialarbeit / Schulleitung:',
+        reminderNote: 'Bitte tragen Sie im Schulkalender ausschließlich das Pseudonym-Kürzel ein und löschen Sie temporäre Browser-Notizen, sobald der Vorgang in die offiziellen schulischen Kinderschutz-Unterlagen überführt wurde.',
+        wellbeingHeading: 'Eigene Entlastung & vertrauliche Fachberatung',
+        wellbeingBody: 'Hinweise auf mögliche Kindesmisshandlung oder Vernachlässigung wahrzunehmen, ist emotional belastend. Nutzen Sie kollegiale Fallberatung, Supervision oder die vertrauliche Fachberatung der Bundesländer:',
+        helplines: [
+          'Supervision / Kollegiale Fallberatung über Schulsozialarbeit & Schulpsychologie der Bundesländer',
+          'Medizinische Kinderschutzhotline (24/7 kostenfrei für Lehrkräfte & Fachkräfte): 0800 19 210 00',
+          'Hilfe-Telefon Sexueller Missbrauch (kostenfrei & anonym): 0800 22 55 530',
+          'Nummer gegen Kummer — Kinder- & Jugendtelefon: 116 111 • Elterntelefon: 0800 111 0 550'
+        ],
+        backBtn: '← Zurück zur Fachberatung',
+        resetBtn: 'Temporäre Browser-Sitzung löschen & zum Start'
+      }
+    };
+
+    // =========================================================================
+    // LOKALER SITZUNGSZUSTAND (KEINE SERVER- ODER CLOUD-SPEICHERUNG)
+    // =========================================================================
+    let state = {
+      currentStep: 0,
+      triageChoice: null,
+      emergencyLoggedAt: null,
+      caseId: DE_DATA.step2.defaultCaseId,
+      entryDate: '28.11.2026 • 14:30',
+      contextIndex: 0,
+      selectedCats: ['care', 'disc'],
+      draftText: DE_DATA.step2.sampleDraft,
+      showHelper: false,
+      addedEntries: [],
+      simChoice: null,
+      decisionIndex: null,
+      followupDate: '2026-12-05'
+    };
+
+    // =========================================================================
+    // HILFSFUNKTIONEN FÜR INTERAKTION & ZWISCHENABLAGE
+    // =========================================================================
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = message;
+      box.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove('show'), 3400);
+    }
+
+    function copyTextSafe(text, confirmation) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(confirmation);
+      } catch (err) {
+        showToast('Bitte markieren und kopieren Sie den Text manuell.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function goToStep(step) {
+      state.currentStep = Number(step);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleEmergencyModal(open) {
+      const modal = document.getElementById('emergencyModal');
+      if (open) modal.classList.add('open');
+      else modal.classList.remove('open');
+    }
+
+    function selectTriage(choice) {
+      state.triageChoice = choice;
+      if (choice === 'no') {
+        goToStep(2);
+      } else {
+        renderAll();
+      }
+    }
+
+    function logEmergencyTimestamp() {
+      const now = new Date();
+      const ts = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      state.emergencyLoggedAt = ts;
+      showToast(`${DE_DATA.step1.loggedPrefix} ${ts} Uhr`);
+      renderAll();
+    }
+
+    function toggleCategory(catId) {
+      if (state.selectedCats.includes(catId)) {
+        state.selectedCats = state.selectedCats.filter(c => c !== catId);
+      } else {
+        state.selectedCats.push(catId);
+      }
+      renderAll();
+    }
+
+    function applyFactualWording() {
+      state.draftText = DE_DATA.step2.neutralText;
+      renderAll();
+      showToast('Sachliche Formulierung wurde übernommen.');
+    }
+
+    function saveObservationToTimeline() {
+      const s = DE_DATA.step2;
+      const catLabels = s.categories
+        .filter(c => state.selectedCats.includes(c.id))
+        .map(c => c.label);
+
+      state.addedEntries = [{
+        date: state.entryDate || '28.11.2026 • 14:30',
+        context: s.contexts[state.contextIndex] || s.contexts[0],
+        cats: catLabels.length ? catLabels : [s.categories[2].label],
+        text: state.draftText.trim() || s.neutralText,
+        isNew: true
+      }];
+      showToast(s.savedToast);
+      goToStep(3);
+    }
+
+    function getAllEntries() {
+      return [...DE_DATA.step3.initialEntries, ...state.addedEntries];
+    }
+
+    function buildAnonymizedBrief() {
+      const entries = getAllEntries();
+      return [
+        '=== ANONYMISIERTE FALLZUSAMMENFASSUNG FÜR DAS VIER-AUGEN-GESPRÄCH (§ 8a SGB VIII) ===',
+        `Pseudonym-Fallkürzel: ${state.caseId}`,
+        `Zeitraum / Chronologische Einträge (${entries.length} Einträge über 18 Tage):`,
+        ...entries.map((e, idx) => `  ${idx + 1}. [${e.date} | ${e.context} | ${e.cats.join(', ')}] ${e.text}`),
+        'Hinweis: Rein sachliche Beobachtungen – kein Risiko-Score. Grundlage für kollegiale Beratung / IeF.'
+      ].join('\n');
+    }
+
+    function resetSession() {
+      state = {
+        currentStep: 0,
+        triageChoice: null,
+        emergencyLoggedAt: null,
+        caseId: DE_DATA.step2.defaultCaseId,
+        entryDate: '28.11.2026 • 14:30',
+        contextIndex: 0,
+        selectedCats: ['care', 'disc'],
+        draftText: DE_DATA.step2.sampleDraft,
+        showHelper: false,
+        addedEntries: [],
+        simChoice: null,
+        decisionIndex: null,
+        followupDate: '2026-12-05'
+      };
+      renderAll();
+      showToast('Temporäre Browser-Sitzung gelöscht.');
+    }
+
+    // =========================================================================
+    // DARSTELLUNG DER EINZELNEN SCHRITTE
+    // =========================================================================
+    function renderChrome() {
+      const welcomeBtn = document.getElementById('btnIntroQuick');
+      if (state.currentStep === 0) welcomeBtn.classList.add('active');
+      else welcomeBtn.classList.remove('active');
+
+      document.getElementById('modalEmergencyBody').innerHTML = DE_DATA.emergencyContacts.map(c => `
+        <div style="padding:12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; display:flex; flex-direction:column; gap:4px;">
+          <div style="font-weight:700; font-size:0.92rem; color:#1e293b;">${c.role}</div>
+          <div style="font-size:0.8rem; color:#64748b;">${c.note}</div>
+          <div style="font-family:monospace; font-weight:700; color:#9a3412; background:#fff7ed; border:1px solid #fed7aa; padding:4px 10px; border-radius:8px; display:inline-block; align-self:flex-start; margin-top:4px; font-size:0.86rem;">
+            ${c.number}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('stepNavContainer').innerHTML = DE_DATA.stepLabels.map((label, idx) => {
+        const stepNum = idx + 1;
+        const isActive = state.currentStep === stepNum;
+        const isDone = state.currentStep > 0 && stepNum < state.currentStep;
+        let cls = 'step-pill';
+        if (isActive) cls += ' active';
+        else if (isDone) cls += ' done';
+        return `
+          <button type="button" class="${cls}" onclick="goToStep(${stepNum})">
+            <span>${label}</span>
+            ${isDone ? '<span>✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStep0() {
+      const s = DE_DATA.step0;
+      return `
+        <section class="card">
+          <div class="badge-row">
+            <span class="badge-sage">${s.badge}</span>
+            <span class="badge-neutral">${DE_DATA.countryName}</span>
+          </div>
+          <h2 class="hero-title">${s.headline}</h2>
+          <p class="lead-text">${s.subheadline}</p>
+
+          <div class="cta-row">
+            <button type="button" class="btn-primary" onclick="goToStep(1)">${s.startBtn}</button>
+            <button type="button" class="btn-urgent" onclick="toggleEmergencyModal(true)">${s.contactsBtn}</button>
+          </div>
+
+          <div class="divider-top">
+            <h3 class="sub-heading">${s.pillarsTitle}</h3>
+            <div class="grid-3">
+              ${s.pillars.map(p => `
+                <div class="reassurance-card">
+                  <div class="check-badge">✓</div>
+                  <h4>${p.title}</h4>
+                  <p>${p.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="divider-top">
+            <h3 class="sub-heading">${s.overviewTitle}</h3>
+            <div class="grid-3">
+              ${s.overviewSteps.map(st => `
+                <button type="button" class="overview-step-btn" onclick="goToStep(${st.num})">
+                  <div class="overview-step-head">
+                    <span class="num-circle">${st.num}</span>
+                    <span>${st.title}</span>
+                  </div>
+                  <p class="overview-step-desc">${st.desc}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="nav-footer-row" style="justify-content:flex-end;">
+            <button type="button" class="btn-primary" onclick="goToStep(1)">${s.startBtn}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep1() {
+      const s = DE_DATA.step1;
+      const isUrgent = state.triageChoice === 'yes';
+      return `
+        <section class="card">
+          <div class="badge-row">
+            <span class="badge-sage">${DE_DATA.countryName}</span>
+          </div>
+          <h2 class="section-title">${s.title}</h2>
+          <p class="lead-text">${s.lead}</p>
+
+          <div class="triage-box">
+            <h3 class="sub-heading">${s.question}</h3>
+            <div class="grid-2">
+              <button type="button" class="triage-option ${isUrgent ? 'urgent-selected' : ''}" onclick="selectTriage('yes')">
+                <div style="font-weight:700; color:#9a3412; margin-bottom:6px;">● ${s.yesTitle}</div>
+                <p style="font-size:0.86rem; color:#475569;">${s.yesDesc}</p>
+              </button>
+              <button type="button" class="triage-option ${state.triageChoice === 'no' ? 'safe-selected' : ''}" onclick="selectTriage('no')">
+                <div style="font-weight:700; color:#23544a; margin-bottom:6px;">● ${s.noTitle}</div>
+                <p style="font-size:0.86rem; color:#475569;">${s.noDesc}</p>
+              </button>
+            </div>
+          </div>
+
+          ${isUrgent ? `
+            <div class="urgent-panel">
+              <div style="font-weight:700; font-size:1.05rem;">⚠ ${s.urgentHeading}</div>
+              <ul>
+                ${s.urgentPoints.map(pt => `<li>${pt}</li>`).join('')}
+              </ul>
+              <div class="grid-2">
+                ${DE_DATA.emergencyContacts.slice(0, 4).map(c => `
+                  <div class="mini-contact">
+                    <div style="font-size:0.76rem; font-weight:700; color:#475569;">${c.role}</div>
+                    <div style="font-family:monospace; font-weight:700; color:#9a3412; margin-top:3px; font-size:0.88rem;">${c.number}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                <button type="button" class="btn-urgent-solid" onclick="logEmergencyTimestamp()">${s.logBtn}</button>
+                ${state.emergencyLoggedAt ? `
+                  <span style="font-size:0.82rem; font-weight:600; background:#ffffff; padding:6px 10px; border-radius:8px; border:1px solid #fed7aa;">
+                    ✓ ${s.loggedPrefix} ${state.emergencyLoggedAt} Uhr
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="nav-footer-row">
+            <button type="button" class="btn-secondary" onclick="goToStep(0)">← Willkommen &amp; Leitfaden</button>
+            <button type="button" class="btn-primary" onclick="goToStep(2)">${s.continueBtn}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep2() {
+      const s = DE_DATA.step2;
+      return `
+        <section class="card">
+          <h2 class="section-title">${s.title}</h2>
+          <p class="lead-text">${s.lead}</p>
+
+          <div class="grid-3" style="margin-top:18px;">
+            <div>
+              <label class="field-label">${s.caseLabel}</label>
+              <input type="text" class="text-input" style="font-family:monospace; font-weight:700;" value="${state.caseId}" oninput="state.caseId = this.value" />
+            </div>
+            <div>
+              <label class="field-label">${s.dateLabel}</label>
+              <input type="text" class="text-input" value="${state.entryDate}" oninput="state.entryDate = this.value" />
+            </div>
+            <div>
+              <label class="field-label">${s.contextLabel}</label>
+              <select class="select-input" onchange="state.contextIndex = Number(this.value)">
+                ${s.contexts.map((ctx, i) => `<option value="${i}" ${state.contextIndex === i ? 'selected' : ''}>${ctx}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <label class="field-label">${s.catHeading}</label>
+            <div class="grid-2">
+              ${s.categories.map(cat => {
+                const checked = state.selectedCats.includes(cat.id);
+                return `
+                  <button type="button" class="cat-btn ${checked ? 'checked' : ''}" onclick="toggleCategory('${cat.id}')">
+                    <span class="checkbox-box">${checked ? '✓' : ''}</span>
+                    <div>
+                      <div style="font-weight:700; font-size:0.9rem; color:#1e293b;">${cat.label}</div>
+                      <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">${cat.hint}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <label for="obsTextarea" class="field-label" style="margin-bottom:0;">${s.draftLabel}</label>
+              <button type="button" class="btn-dark" onclick="state.showHelper = true; renderAll();">✦ ${s.helperBtn}</button>
+            </div>
+            <textarea id="obsTextarea" rows="4" class="textarea-input" oninput="state.draftText = this.value">${state.draftText}</textarea>
+
+            ${state.showHelper ? `
+              <div class="neutral-box">
+                <div style="font-weight:700; color:#23544a; font-size:0.95rem;">✦ ${s.helperTitle}</div>
+                <div class="neutral-quote">${s.neutralText}</div>
+                <ul style="margin-left:18px; font-size:0.83rem; color:#23544a; margin-bottom:12px;">
+                  ${s.rationale.map(r => `<li style="margin-bottom:4px;">${r}</li>`).join('')}
+                </ul>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="button" class="btn-primary" style="padding:9px 14px; font-size:0.85rem;" onclick="applyFactualWording()">${s.applyBtn}</button>
+                  <button type="button" class="btn-secondary" style="padding:9px 14px; font-size:0.85rem;" onclick="state.showHelper = false; renderAll();">${s.keepBtn}</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="nav-footer-row">
+            <button type="button" class="btn-secondary" onclick="goToStep(1)">← 1. Akut-Check</button>
+            <button type="button" class="btn-primary" onclick="saveObservationToTimeline()">${s.saveBtn}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep3() {
+      const s = DE_DATA.step3;
+      const entries = getAllEntries();
+      const distinctCats = new Set(entries.flatMap(e => e.cats));
+      return `
+        <section class="card">
+          <div class="badge-row">
+            <span class="badge-neutral" style="font-family:monospace;">${state.caseId}</span>
+          </div>
+          <h2 class="section-title">${s.title}</h2>
+          <p class="lead-text">${s.lead}</p>
+
+          <div style="margin-top:16px; padding:14px 16px; border-radius:12px; background:#ecf5f3; border:1px solid #b8dad3; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:0.88rem; color:#23544a;">
+            <strong>${s.summaryBanner}</strong>
+            <span><strong>${entries.length} Einträge</strong> in 18 Tagen • <strong>${distinctCats.size}</strong> Beobachtungsfelder</span>
+          </div>
+
+          <div class="timeline-list">
+            ${entries.map(entry => `
+              <div class="timeline-item ${entry.isNew ? 'is-new' : ''}">
+                <span class="timeline-dot"></span>
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:6px;">
+                  <span style="font-family:monospace; font-weight:700; font-size:0.82rem; color:#1e293b;">${entry.date}</span>
+                  <span style="font-size:0.76rem; background:#ffffff; border:1px solid #e2e8f0; padding:2px 9px; border-radius:999px; color:#475569;">${entry.context}</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                  ${entry.cats.map(c => `<span style="font-size:0.76rem; font-weight:600; background:#d7ece7; color:#23544a; padding:2px 8px; border-radius:6px;">${c}</span>`).join('')}
+                </div>
+                <p style="font-size:0.9rem; color:#1e293b;">${entry.text}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="nav-footer-row">
+            <button type="button" class="btn-secondary" onclick="goToStep(2)">${s.backBtn}</button>
+            <button type="button" class="btn-primary" onclick="goToStep(4)">${s.nextBtn}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep4() {
+      const s = DE_DATA.step4;
+      return `
+        <section class="card">
+          <h2 class="section-title">${s.title}</h2>
+          <p class="lead-text">${s.lead}</p>
+
+          <div style="margin-top:20px;">
+            <h3 class="sub-heading">${s.phrasesHeading}</h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${s.phrases.map((p, idx) => `
+                <div class="phrase-card">
+                  <div>
+                    <div style="font-size:0.76rem; font-weight:700; color:#2f6f62; margin-bottom:3px;">${p.tag}</div>
+                    <div style="font-size:0.94rem; font-weight:600; color:#1e293b;">„${p.text}“</div>
+                  </div>
+                  <button type="button" class="btn-secondary" style="padding:7px 12px; font-size:0.82rem; flex-shrink:0;"
+                    onclick="copyTextSafe(DE_DATA.step4.phrases[${idx}].text, 'Formulierung in die Zwischenablage kopiert.')">
+                    Kopieren
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:20px;">
+            <div class="do-box">
+              <h4 style="font-weight:700; color:#23544a; margin-bottom:8px;">✓ Was hilft (DO)</h4>
+              <ul style="margin-left:18px; font-size:0.86rem; color:#334155;">
+                ${s.dos.map(d => `<li style="margin-bottom:6px;">${d}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="dont-box">
+              <h4 style="font-weight:700; color:#9a3412; margin-bottom:8px;">✕ Was vermeiden (DO NOT)</h4>
+              <ul style="margin-left:18px; font-size:0.86rem; color:#334155;">
+                ${s.donts.map(d => `<li style="margin-bottom:6px;">${d}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; background:#f3f4f1; border:1px solid #e2e8f0; border-radius:12px; padding:16px;">
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">${s.simTitle}</div>
+            <p style="font-size:0.86rem; color:#475569; margin-bottom:12px;">${s.simPrompt}</p>
+            <div class="grid-2">
+              <button type="button" onclick="state.simChoice = 'A'; renderAll();"
+                style="padding:12px; border-radius:10px; border:1px solid ${state.simChoice==='A' ? '#c2410c' : '#cbd5e1'}; background:${state.simChoice==='A' ? '#fff7ed' : '#ffffff'}; text-align:left; font-size:0.86rem;">
+                <strong>Option A:</strong> ${s.simOptA}
+              </button>
+              <button type="button" onclick="state.simChoice = 'B'; renderAll();"
+                style="padding:12px; border-radius:10px; border:1px solid ${state.simChoice==='B' ? '#2f6f62' : '#cbd5e1'}; background:${state.simChoice==='B' ? '#ecf5f3' : '#ffffff'}; text-align:left; font-size:0.86rem;">
+                <strong>Option B:</strong> ${s.simOptB}
+              </button>
+            </div>
+            ${state.simChoice ? `
+              <div style="margin-top:12px; padding:12px; border-radius:10px; font-size:0.85rem; background:${state.simChoice==='B' ? '#d7ece7' : '#ffedd5'}; color:${state.simChoice==='B' ? '#23544a' : '#9a3412'};">
+                ${state.simChoice === 'B' ? s.simFeedbackB : s.simFeedbackA}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="nav-footer-row">
+            <button type="button" class="btn-secondary" onclick="goToStep(3)">${s.backBtn}</button>
+            <button type="button" class="btn-primary" onclick="goToStep(5)">${s.nextBtn}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep5() {
+      const s = DE_DATA.step5;
+      const briefText = buildAnonymizedBrief();
+      return `
+        <section class="card">
+          <h2 class="section-title">${s.title}</h2>
+          <p class="lead-text">${s.lead}</p>
+
+          <div class="legal-card">
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#6ee7b7; margin-bottom:4px;">
+              ${s.frameworkTitle}
+            </div>
+            <p style="font-size:0.86rem; color:#e2e8f0;">${s.frameworkBody}</p>
+          </div>
+
+          <div style="margin-top:20px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <h3 class="sub-heading" style="margin-bottom:0;">${s.briefHeading}</h3>
+              <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.84rem;"
+                onclick="copyTextSafe(buildAnonymizedBrief(), 'Anonymisierten Text in die Zwischenablage kopiert.')">
+                Anonymisierten Text kopieren
+              </button>
+            </div>
+            <pre class="brief-pre">${briefText}</pre>
+          </div>
+
+          <div style="margin-top:20px; background:#ecf5f3; border:1px solid #b8dad3; border-radius:12px; padding:16px;">
+            <h3 class="sub-heading">Verbindlicher Weg im Vier-Augen-Prinzip (§ 8a SGB VIII)</h3>
+            <ol style="margin-left:18px; font-size:0.86rem; color:#334155; margin-bottom:14px;">
+              <li style="margin-bottom:6px;"><strong>1. Internes Vier-Augen-Gespräch:</strong> Besprechen Sie den anonymisierten Verlauf heute mit Schulsozialarbeit, Beratungslehrkraft oder Schulleitung.</li>
+              <li style="margin-bottom:6px;"><strong>2. Anonymisierte Fachberatung (IeF):</strong> Ziehen Sie bei Unsicherheit eine „insoweit erfahrene Fachkraft“ (§ 8a SGB VIII / § 4 KKG) oder die Medizinische Kinderschutzhotline (0800 19 210 00) hinzu.</li>
+              <li style="margin-bottom:6px;"><strong>3. Gemeinsame menschliche Entscheidung festhalten:</strong></li>
+            </ol>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${s.decisions.map((dec, idx) => {
+                const selected = state.decisionIndex === idx;
+                return `
+                  <button type="button" class="decision-btn ${selected ? 'selected' : ''}" onclick="state.decisionIndex = ${idx}; renderAll();">
+                    <span class="radio-circle">${selected ? '✓' : ''}</span>
+                    <span>${dec}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="nav-footer-row">
+            <button type="button" class="btn-secondary" onclick="goToStep(4)">${s.backBtn}</button>
+            <button type="button" class="btn-primary" onclick="goToStep(6)">${s.nextBtn}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStep6() {
+      const s = DE_DATA.step6;
+      return `
+        <section class="card">
+          <h2 class="section-title">${s.title}</h2>
+          <p class="lead-text">${s.lead}</p>
+
+          <div style="margin-top:18px; background:#f3f4f1; border:1px solid #e2e8f0; border-radius:12px; padding:16px;">
+            <h3 class="sub-heading">${s.reminderHeading}</h3>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px;">
+              <label for="followupDateInput" style="font-size:0.88rem; font-weight:600;">${s.reminderLabel}</label>
+              <input id="followupDateInput" type="date" class="text-input" style="width:auto;" value="${state.followupDate}" oninput="state.followupDate = this.value" />
+            </div>
+            <p style="font-size:0.82rem; color:#475569;">${s.reminderNote} (<strong>${state.caseId}</strong>)</p>
+          </div>
+
+          <div style="margin-top:18px; background:#ecf5f3; border:1px solid #b8dad3; border-radius:12px; padding:16px;">
+            <h3 class="sub-heading" style="color:#23544a;">${s.wellbeingHeading}</h3>
+            <p style="font-size:0.9rem; color:#334155; margin-bottom:10px;">${s.wellbeingBody}</p>
+            <ul style="margin-left:18px; font-size:0.86rem; font-weight:600; color:#1e293b;">
+              ${s.helplines.map(line => `<li style="margin-bottom:5px;">${line}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="nav-footer-row">
+            <button type="button" class="btn-secondary" onclick="goToStep(5)">${s.backBtn}</button>
+            <button type="button" class="btn-dark" onclick="resetSession()">${s.resetBtn}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAll() {
+      renderChrome();
+      const main = document.getElementById('mainContent');
+      switch (state.currentStep) {
+        case 0: main.innerHTML = renderStep0(); break;
+        case 1: main.innerHTML = renderStep1(); break;
+        case 2: main.innerHTML = renderStep2(); break;
+        case 3: main.innerHTML = renderStep3(); break;
+        case 4: main.innerHTML = renderStep4(); break;
+        case 5: main.innerHTML = renderStep5(); break;
+        case 6: main.innerHTML = renderStep6(); break;
+        default: main.innerHTML = renderStep0();
+      }
+    }
+
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
